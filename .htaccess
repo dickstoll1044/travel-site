@@ -1,0 +1,11 @@
+
+RewriteEngine On
+
+# 1. Route the root URL directly to the app index
+RewriteRule ^$ app/index.html [L]
+
+# 2. Route all other requests to the subfolder (if they aren't real files/folders)
+RewriteCond %{REQUEST_URI} !^/app/
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ app/$1 [L]
